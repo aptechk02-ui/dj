@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebPage</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e5e5;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      font-family: "Playfair Display", serif;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #222;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #b98a55;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 90px 20px;
+      background: linear-gradient(to right, #dff6ff, #e7ffff);
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .hero-left {
+      width: 50%;
+    }
+
+    .hero-left h1 {
+      font-size: 40px;
+      margin-bottom: 14px;
+      font-family: "Playfair Display", serif;
+      line-height: 1.3;
+    }
+
+    .hero-left p {
+      color: #555;
+      font-size: 18px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 14px;
+      font-weight: bold;
+      color: #b98a55;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .hero-right {
+      width: 50%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .perfumeM {
+      width: 330px;
+      filter: drop-shadow(0px 6px 12px rgba(0, 0, 0, 0.15));
+
+      /* Transition for smooth hover effect */
+      transition: transform 0.6s ease, filter 0.4s ease;
+
+      /* Floating animation */
+      animation: floatImg 3s ease-in-out infinite;
+    }
+
+    .perfumeM:hover {
+      transform: scale(1.08) rotate(3deg);
+      filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.2));
+    }
+
+    /* KEYFRAMES for floating effect */
+    @keyframes floatImg {
+      0% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    /* CATEGORIES SECTION */
+    .categories {
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    .cat-wrapper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .cat-card {
+      padding: 35px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e3e3e3;
+      font-size: 20px;
+      font-weight: 600;
+      font-family: "Playfair Display", serif;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+      border-color: #b98a55;
+    }
+
+    /* SECTION */
+    .section {
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-family: "Playfair Display", serif;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 40px;
+    }
+
+    /* PRODUCT GRID */
+    .product-wrapper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    /* PRODUCT CARD */
+    .product-card {
+      width: 100%;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid #e3e3e3;
+      background: #f7fcff;
+      transition: 0.3s;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .pic {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .pic img,
+    .picQ {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .card-body {
+      margin-top: 16px;
+    }
+
+    .badge {
+      background-color: #b98a55;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .card-body h3 {
+      margin-top: 6px;
+      font-size: 22px;
+      text-align: center;
+      font-family: "Playfair Display", serif;
+    }
+
+    .meta {
+      color: #666;
+      font-size: 14px;
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-align: center;
+      color: #333;
+    }
+
+    /* BUTTONS */
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background-color: #b98a55;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background-color: #8e683b;
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      margin: 20px auto 40px auto;
+      padding: 15px 20px;
+      border: 1px solid #e3e3e3;
+      border-radius: 12px;
+      background: #f8fdff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      max-width: 650px;
+    }
+
+    .filters-left,
+    .filters-right {
+      display: flex;
+      gap: 15px;
+    }
+
+    .filter-bar select {
+      padding: 10px 14px;
+      border: 1px solid #cfcfcf;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .filter-bar select:hover {
+      border-color: #b98a55;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* RATINGS SECTION */
+
+    .rating {
+      display: flex;
+      justify-content: center;
+      /* center rows */
+      align-items: center;
+      padding: 20px;
+      background-color: #dfdfdf;
+      border-radius: 10px;
+      animation: box fadeIn 1s ease-in-out;
+      flex-wrap: wrap;
+      /* allow wrapping */
+      gap: 20px;
+      /* spacing between boxes */
+      margin: 30px;
+    }
+
+    .rat1 {
+      text-align: center;
+      color: #000000;
+      margin-bottom: 40px;
+      background-color: #c6cfd4;
+      height: 80px;
+      padding: 5px;
+      border-radius: 8px;
+      width: 300px;
+      margin-left: 20px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+
+      0% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 1;
+      }
+
+    }
+
+    .star {
+      font-size: 24px;
+      color: #ffcc00;
+    }
+
+    /* RESPONSIVE FIX FOR RATING SECTION */
+    @media (max-width: 768px) {
+      .rating {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .rat1 {
+        width: 300px;
+        /* apni original width */
+        height: 80px;
+        /* same height */
+        margin-left: 0;
+      }
+
+      .star {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .rating {
+        gap: 15px;
+      }
+
+      .rat1 {
+        width: 280px;
+        /* thodi si kam width small phones ke liye */
+      }
+
+      .star {
+        font-size: 18px;
+      }
+    }
+
+    .rating :hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+
+    }
+
+    /* NEWSLETTER SECTION */
+    .newsletter {
+      background: linear-gradient(to right, #dff6ff, #e7ffff);
+      padding: 70px 20px;
+      margin-top: 60px;
+      text-align: center;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    }
+
+    .newsletter h2 {
+      font-size: 32px;
+      font-family: "Playfair Display", serif;
+      margin-bottom: 12px;
+      color: #222;
+    }
+
+    .newsletter p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 28px;
+    }
+
+    .news-input {
+      max-width: 480px;
+      margin: auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .news-input input {
+      flex: 1;
+      padding: 14px;
+      border: 1px solid #cfcfcf;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .news-input input:focus {
+      border-color: #b98a55;
+      box-shadow: 0 0 8px rgba(185, 138, 85, 0.3);
+    }
+
+    .news-input button {
+      background: #b98a55;
+      color: #fff;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .news-input button:hover {
+      background: #8e683b;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .news-input {
+        flex-direction: column;
+      }
+
+      .news-input button {
+        width: 100%;
+      }
+    }
+
+    /* FOOTER */
+    /* FOOTER */
+    footer {
+      background: #f8fafa;
+      padding: 60px 0 20px;
+      margin-top: 70px;
+      border-top: 1px solid #e5e5e5;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .footer-container {
+      max-width: 1160px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 40px;
+      padding: 0 20px;
+    }
+
+    .footer-col h3 {
+      font-size: 22px;
+      font-family: "Playfair Display", serif;
+      margin-bottom: 18px;
+      color: #333;
+    }
+
+    .footer-col p {
+      font-size: 15px;
+      color: #555;
+      line-height: 26px;
+    }
+
+    .footer-links a {
+      display: block;
+      font-size: 15px;
+      text-decoration: none;
+      color: #555;
+      margin: 8px 0;
+      transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #b98a55;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      margin-right: 12px;
+      font-size: 20px;
+      color: #333;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #b98a55;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #e2e2e2;
+      margin-top: 40px;
+      padding-top: 18px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">MEINZO</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="tag">Signature Perfumes</div>
+        <h1>Luxury scents crafted to leave a lasting impression</h1>
+        <p>MEINZO — Elegant. Long-lasting. Unforgettable.</p>
+      </div>
+
+      <div class="hero-right">
+        <img src="perfume (2).png" alt="Perfume" class="perfumeM" />
+      </div>
+    </section>
+    <!-- CATEGORIES SECTION -->
+    <section class="categories container">
+      <h2 class="section-title">Shop by Categories</h2>
+      <p class="section-sub">Find your perfect scent from each category</p>
+
+      <div class="cat-wrapper">
+        <div class="cat-card">Men Perfumes</div>
+        <div class="cat-card">Women Perfumes</div>
+        <div class="cat-card">Unisex</div>
+        <div class="cat-card">Premium Collection</div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section container">
+      <h2 class="section-title">Our Featured Perfumes</h2>
+      <p class="section-sub">
+        Tap a product to order — modal will open with options.
+      </p>
+
+      <!-- START GRID WRAPPER -->
+      <div class="product-wrapper">
+        <!-- CARD 1 -->
+        <div class="product-card">
+          <div class="pic">
+            <img src="venta 4.jpg" alt="Venta perfume bottle" />
+          </div>
+
+          <div class="card-body">
+            <span class="badge">Timeless</span>
+            <h3 class="venta">Venta</h3>
+            <div class="meta">Woody & spicy — evening signature</div>
+            <div class="price">Rs. 2,500</div>
+
+            <div class="actions">
+              <button class="btn-primary">Order Now</button>
+              <button class="btn-primary">Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="product-card">
+          <div class="pic">
+            <img class="picQ" src="perfume 2.jpg" alt="" />
+          </div>
+
+          <div class="card-body">
+            <span class="badge">Soft</span>
+            <h3 class="Queint">Quient</h3>
+            <div class="meta">Floral & warm — everyday luxury</div>
+            <div class="price">Rs. 2,200</div>
+
+            <div class="actions">
+              <button class="btn-primary">Order Now</button>
+              <button class="btn-primary">Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="product-card">
+          <div class="pic">
+            <img class="picQ" src="venta 4.jpg" alt="" />
+          </div>
+
+          <div class="card-body">
+            <span class="badge">Classic</span>
+            <h3 class="Queint">Darf</h3>
+            <div class="meta">Fresh & long-lasting — daily wear</div>
+            <div class="price">Rs. 2,400</div>
+
+            <div class="actions">
+              <button class="btn-primary">Order Now</button>
+              <button class="btn-primary">Details</button>
+            </div>
+          </div>
+        </div>
+        <!-- CARD 4 -->
+        <div class="product-card">
+          <div class="pic">
+            <img class="picQ" src="venta 4.jpg" alt="" />
+          </div>
+
+          <div class="card-body">
+            <span class="badge">Premium</span>
+            <h3>Royal</h3>
+            <div class="meta">Strong & bold — luxury signature scent</div>
+            <div class="price">Rs. 2,700</div>
+
+            <div class="actions">
+              <button class="btn-primary">Order Now</button>
+              <button class="btn-primary">Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="product-card">
+          <div class="pic">
+            <img class="picQ" src="perfume (2).png" alt="" />
+          </div>
+
+          <div class="card-body">
+            <span class="badge">Fresh</span>
+            <h3>Blossom</h3>
+            <div class="meta">Sweet & floral — everyday perfect</div>
+            <div class="price">Rs. 2,300</div>
+
+            <div class="actions">
+              <button class="btn-primary">Order Now</button>
+              <button class="btn-primary">Details</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="product-card">
+          <div class="pic">
+            <img class="picQ" src="queint 3.jpg" alt="" />
+          </div>
+
+          <div class="card-body">
+            <span class="badge">Evening</span>
+            <h3>Night Oud</h3>
+            <div class="meta">Dark & rich — perfect for night events</div>
+            <div class="price">Rs. 2,600</div>
+
+            <div class="actions">
+              <button class="btn-primary">Order Now</button>
+              <button class="btn-primary">Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- FILTERS & SORT BAR -->
+    <div class="filter-bar container">
+      <div class="filters-left">
+        <select>
+          <option value="">All Categories</option>
+          <option value="men">Men Perfumes</option>
+          <option value="women">Women Perfumes</option>
+          <option value="unisex">Unisex</option>
+          <option value="premium">Premium Collection</option>
+        </select>
+
+        <select>
+          <option value="">Price Range</option>
+          <option value="low">Rs. 1500 - Rs. 2000</option>
+          <option value="mid">Rs. 2000 - Rs. 2500</option>
+          <option value="high">Rs. 2500 - Rs. 3000</option>
+        </select>
+      </div>
+
+      <div class="filters-right">
+        <select>
+          <option value="">Sort By</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+          <option value="latest">Latest</option>
+          <option value="popular">Most Popular</option>
+        </select>
+      </div>
+    </div>
+    <!-- RATINGS SECTION -->
+    <div class="rating">
+      <div class="rat1">
+        <p> The fragrance is long-lasting, stays all day
+        <p class="star">★★★★★</p>
+        </p>
+      </div>
+      <div class="rat1">
+        <p> Amazing quality for the price! Highly recommended
+        <p class="star">★★★★★</p>
+        </p>
+      </div>
+      <div class="rat1">
+        <p> I loved it so much that I ordered again
+        <p class="star">★★★★★</p>
+        </p>
+      </div>
+      <div class="rat1">
+        <p> Fresh and premium smell — totally gives luxury vibes
+        <p class="star">★★★</p>
+        </p>
+      </div>
+      <div class="rat1">
+        <p> Delivery was on time and the product was 100% origina
+        <p class="star">★★★★</p>
+        </p>
+      </div>
+    </div>
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter container">
+      <h2>Join Our Newsletter</h2>
+      <p>Stay updated with new arrivals, exclusive offers & fragrance tips.</p>
+
+      <div class="news-input">
+        <input type="email" placeholder="Enter your email..." />
+        <button>Subscribe</button>
+      </div>
+    </section>
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-container">
+
+        <div class="footer-col">
+          <h3>MEINZO</h3>
+          <p>
+            Premium long-lasting fragrances crafted with passion.
+            Discover your signature scent with MEINZO.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#">All Products</a>
+            <a href="#">New Arrivals</a>
+            <a href="#">Reviews</a>
+            <a href="#">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <p>📍 Karachi, Pakistan</p>
+          <p>📞 +92 300 0000000</p>
+          <p>📩 support@meinzo.com</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Follow Us</h3>
+          <div class="social-icons">
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+            <a href="#">💬</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 MEINZO Perfumes. All rights reserved.
+      </div>
+    </footer>
+
+  </main>
+</body>
+
+</html>
